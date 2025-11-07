@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PAC-LATOR</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #000000 0%, #000000 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Press Start 2P", cursive;
+        overflow: hidden;
+        position: relative;
+      }
+      .gif-bg {
+        position: fixed;
+        width: 160px;
+        height: 160px;
+        z-index: 0;
+        pointer-events: none;
+        animation: gif-move 12s linear infinite;
+      }
+      @keyframes gif-move {
+        0% {
+          left: -100px;
+          top: 10%;
+        }
+        20% {
+          left: 80vw;
+          top: 10%;
+        }
+        25% {
+          left: 80vw;
+          top: 80vh;
+        }
+        50% {
+          left: 10vw;
+          top: 80vh;
+        }
+        55% {
+          left: 10vw;
+          top: 20vh;
+        }
+        70% {
+          left: 90vw;
+          top: 20vh;
+        }
+        75% {
+          left: 90vw;
+          top: 60vh;
+        }
+        100% {
+          left: -100px;
+          top: 60vh;
+        }
+      }
+      .calculadora {
+        background: #11023a;
+        border: 4px solid #ffe800;
+        border-radius: 20px;
+        box-shadow: 0 0 40px #ffe800, 0 0 10px #ffffff inset;
+        padding: 60px 50px 50px 50px;
+        width: 440px;
+        z-index: 1;
+        position: relative;
+      }
+      .display {
+        background: #0f0333;
+        color: #ffe800;
+        font-size: 2.8rem;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        height: 90px;
+        margin-bottom: 35px;
+        text-align: right;
+        padding: 20px 0px;
+        box-shadow: 0 0 10px #ffe800 inset;
+        letter-spacing: 2px;
+        overflow-x: auto;
+      }
+      .botoes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      button {
+        font-family: "Press Start 2P", cursive;
+        font-size: 1.4rem;
+        padding: 24px 0;
+        border: none;
+        border-radius: 8px;
+        background: #8a7e01;
+        color: #ffffff;
+        box-shadow: 0 4px #000000;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      button:active {
+        background: #ffb347;
+        color: #ffffff;
+        box-shadow: 0 2px #ffffff;
+      }
+      .igual {
+        grid-column: span 2;
+        background: #47df93bb;
+        color: #ffffff;
+      }
+      .igual:active {
+        background: #ffffff;
+        color: #ffffff;
+      }
+      .limpar {
+        background: #7e1a2e;
+        color: #ffffff;
+      }
+      .limpar:active {
+        background: #ff0130;
+      }
+
+      .botoes button:nth-child(2) {
+        background: #387bbe;
+        color: #ffffff;
+      }
+      .botoes button:nth-child(2):active {
+        background: #1560a8;
+      }
+
+      .botoes button:nth-child(3) {
+        background: #ca7b04;
+        color: #ffffff;
+      }
+      .botoes button:nth-child(3):active {
+        background: #cc7a00;
+      }
+
+      .botoes button:nth-child(4) {
+        background: #71b445;
+        color: #ffffff;
+      }
+      .botoes button:nth-child(4):active {
+        background: #000000;
+      }
+
+      .botoes button:nth-child(8) {
+        background: #8c3bac;
+        color: #ffffff;
+      }
+      .botoes button:nth-child(8):active {
+        background: #cc7a00;
+      }
+
+      .botoes button:nth-child(12) {
+        background: #d63f53;
+        color: #ffffff;
+      }
+      .botoes button:nth-child(12):active {
+        background: #bdb200;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="gif-bg" src="pac-man.gif" alt="gif animado" />
+    <div class="calculadora">
+      <input type="text" class="display" id="display" readonly />
+      <div class="botoes">
+        <button onclick="limpar()" class="limpar">C</button>
+        <button onclick="adicionar('%')">%</button>
+        <button onclick="adicionar('/')">÷</button>
+        <button onclick="adicionar('*')">×</button>
+        <button onclick="adicionar('7')">7</button>
+        <button onclick="adicionar('8')">8</button>
+        <button onclick="adicionar('9')">9</button>
+        <button onclick="adicionar('-')">-</button>
+        <button onclick="adicionar('4')">4</button>
+        <button onclick="adicionar('5')">5</button>
+        <button onclick="adicionar('6')">6</button>
+        <button onclick="adicionar('+')">+</button>
+        <button onclick="adicionar('1')">1</button>
+        <button onclick="adicionar('2')">2</button>
+        <button onclick="adicionar('3')">3</button>
+        <button onclick="adicionar('.')">.</button>
+        <button onclick="adicionar('0')">0</button>
+        <button onclick="apagar()">⌫</button>
+        <button onclick="calcular()" class="igual">=</button>
+      </div>
+    </div>
+    <script>
+      const display = document.getElementById("display");
+      function adicionar(valor) {
+        display.value = display.value + valor;
+      }
+      function limpar() {
+        display.value = "";
+      }
+      function apagar() {
+        display.value = display.value.slice(0, -1);
+      }
+      function calcular() {
+        try {
+          let expressao = display.value
+            .replace(/÷/g, "/")
+            .replace(/×/g, "*")
+            .replace(/%/g, "/100");
+          display.value = eval(expressao);
+        } catch {
+          display.value = "Erro";
+        }
+      }
+    </script>
+  </body>
+</html>
